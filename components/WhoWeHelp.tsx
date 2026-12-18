@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import BackgroundTypography from "@/components/BackgroundTypography";
 import WhoWeHelpAccordion from "@/components/WhoWeHelpAccordion";
 import WhoWeHelpMotion from "@/components/WhoWeHelpMotion";
 
@@ -8,27 +9,33 @@ export default function WhoWeHelp() {
     <section
       id="services"
       aria-labelledby="who-we-help-title"
-      className="scroll-mt-[var(--header-height)] border-t border-[#DCE5F0] bg-[#F7FAFF] px-5 py-14 text-brand-navy sm:px-8 sm:py-16 lg:px-[clamp(2rem,4vw,4rem)] lg:py-20"
+      className="scroll-mt-[var(--header-height)] overflow-x-clip border-t border-[#DCE5F0] bg-[#F7FAFF] px-5 py-14 text-brand-navy sm:px-8 sm:py-16 lg:px-[clamp(2rem,4vw,4rem)] lg:py-20"
     >
       <WhoWeHelpMotion>
         <div className="mx-auto max-w-[78rem]">
-          <header className="max-w-2xl">
-            <span
-              aria-hidden="true"
-              className="mb-4 block h-0.5 w-10 origin-left bg-brand-cyan"
-              data-help-line
-            />
-            <h2
-              id="who-we-help-title"
-              className="overflow-hidden text-[clamp(1.875rem,4vw,3.125rem)] leading-[1.08] font-extrabold tracking-[-0.05em]"
-            >
-              <span className="block" data-help-title>
-                Financial solutions{" "}
-                <span className="whitespace-nowrap text-[color-mix(in_srgb,var(--cyan)_87%,var(--navy))]">
-                  that fit.
+          <header className="relative isolate [container-type:inline-size]">
+            <div className="relative isolate w-fit max-w-full">
+              <BackgroundTypography
+                text="YOU"
+                containerClassName="right-auto! bottom-auto! left-[40%]! h-16 w-max items-center justify-start overflow-visible! sm:left-[70%]! md:h-24"
+                colorClassName="text-[rgb(16_38_61/0.055)]"
+                className="text-[clamp(3.5rem,20cqw,13.5rem)]"
+              />
+
+              <span
+                aria-hidden="true"
+                className="mb-2.5 block h-1 w-12 origin-left bg-brand-cyan md:mb-4 md:w-14"
+                data-help-line
+              />
+              <h2
+                id="who-we-help-title"
+                className="overflow-hidden text-[clamp(1.875rem,4vw,3.125rem)] leading-[1.08] font-extrabold tracking-[-0.05em]"
+              >
+                <span className="block" data-help-title>
+                  Financial solutions that fit.
                 </span>
-              </span>
-            </h2>
+              </h2>
+            </div>
             <p
               className="mt-4 max-w-xl text-base leading-relaxed font-medium text-[#64748B] sm:text-lg"
               data-help-description

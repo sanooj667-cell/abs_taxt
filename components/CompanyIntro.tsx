@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowUpRight, Handshake, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import BackgroundTypography from "@/components/BackgroundTypography";
 
 const introduction = {
   label: "WHO WE ARE",
@@ -39,17 +40,24 @@ export default function CompanyIntro({ standalone = false }: { standalone?: bool
     <section
       id="about"
       aria-labelledby="company-intro-title"
-      className={`grid items-center bg-[#F7FAFF] text-brand-navy ${sectionSpacing}`}
+      className={`relative isolate grid items-center overflow-x-clip bg-[#F7FAFF] text-brand-navy ${sectionSpacing}`}
     >
-      <div className={`mx-auto grid w-full gap-y-3 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-x-[clamp(2rem,5vw,4.5rem)] md:gap-y-4 ${desktopColumns}`}>
+      <div className={`relative z-10 mx-auto grid w-full gap-y-3 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-x-[clamp(2rem,5vw,4.5rem)] md:gap-y-4 ${desktopColumns}`}>
+        <BackgroundTypography
+          text="ABOUT"
+          containerClassName="col-start-1 col-end-2 row-start-3 row-end-4 items-center justify-start overflow-visible! [container-type:inline-size] md:col-start-2 md:col-end-3 md:row-start-1 md:row-end-3"
+          colorClassName="text-[rgb(16_38_61/0.055)]"
+          className="-translate-x-[0.08em] text-[clamp(4rem,27cqw,16rem)]"
+        />
+
         <header className="md:col-start-2 md:row-start-1 md:self-end">
-          <p className="flex items-center gap-2.5 text-[0.6875rem] font-extrabold tracking-[0.18em]">
-            <span aria-hidden="true" className="h-0.5 w-7 bg-brand-cyan" />
-            {introduction.label}
+          <p>
+            <span aria-hidden="true" className="block h-1 w-12 bg-brand-cyan md:w-14" />
+            <span className="sr-only">{introduction.label}</span>
           </p>
           <Heading
             id="company-intro-title"
-            className="mt-2 text-[clamp(1.5rem,7.35vw,2.125rem)] leading-[1.08] font-extrabold tracking-[-0.05em] md:mt-3 md:text-[clamp(1.875rem,3.7vw,3.125rem)]"
+            className="mt-2.5 text-[clamp(1.5rem,7.35vw,2.125rem)] leading-[1.08] font-extrabold tracking-[-0.05em] md:mt-4 md:text-[clamp(1.875rem,3.7vw,3.125rem)]"
           >
             <span className="block">{introduction.heading[0]}</span>{" "}
             <span className="block text-[color-mix(in_srgb,var(--cyan)_87%,var(--navy))]">

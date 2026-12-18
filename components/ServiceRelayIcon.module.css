@@ -1,0 +1,86 @@
+.icon {
+  display: block;
+  flex-shrink: 0;
+}
+
+.calculatorKey,
+.banknote {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.graphBar,
+.building {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .icon[data-active="true"] .calculatorKey {
+    animation: key-pulse 0.7s ease-in-out 2;
+  }
+
+  .icon[data-active="true"] .taxCheck,
+  .icon[data-active="true"] .auditCheck {
+    animation: check-reveal 0.7s 0.12s ease-out both;
+  }
+
+  .icon[data-active="true"] .graphBar {
+    animation: graph-growth 0.65s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+
+  .icon[data-active="true"] .graphBar:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+
+  .icon[data-active="true"] .graphBar:nth-child(3) {
+    animation-delay: 0.2s;
+  }
+
+  .icon[data-active="true"] .graphArrow {
+    animation: check-reveal 0.7s 0.2s ease-out both;
+  }
+
+  .icon[data-active="true"] .banknote {
+    animation: banknote-movement 0.85s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+
+  .icon[data-active="true"] .building {
+    animation: building-reveal 0.65s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+
+  .icon[data-active="true"] .windows {
+    animation: windows-reveal 0.5s 0.3s ease-out both;
+  }
+}
+
+@keyframes key-pulse {
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(0.78); }
+}
+
+@keyframes check-reveal {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+
+@keyframes graph-growth {
+  from { transform: scaleY(0.15); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes banknote-movement {
+  0% { transform: translate(-2px, -3px) rotate(-4deg); }
+  55% { transform: translate(0.7px, 0.7px); }
+  100% { transform: none; }
+}
+
+@keyframes building-reveal {
+  from { transform: scaleY(0.78); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes windows-reveal {
+  from { opacity: 0.15; }
+  to { opacity: 1; }
+}
