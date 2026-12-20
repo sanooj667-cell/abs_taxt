@@ -1,0 +1,332 @@
+.cta,
+.footer {
+  overflow: clip;
+  background: #10263d;
+  color: #fff;
+}
+
+.cta {
+  display: grid;
+  min-height: clamp(21.875rem, 24vw, 25rem);
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  padding: 3rem 1rem;
+  scroll-margin-top: var(--header-height);
+  text-align: center;
+}
+
+.watermark {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  font-size: clamp(4.4rem, 14vw, 14rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: rgb(185 201 217 / 7%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.ctaContent {
+  max-width: 79rem;
+  margin-inline: auto;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  color: #00accd;
+  font-size: clamp(0.75rem, 1.3vw, 1.125rem);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before,
+.eyebrow::after {
+  width: clamp(1.25rem, 2.7vw, 3rem);
+  height: 2px;
+  background: currentColor;
+  content: "";
+}
+
+.ctaHeading {
+  overflow: hidden;
+  margin-top: 0.75rem;
+  padding-bottom: 0.09em;
+  font-size: clamp(2rem, 3.45vw, 3.65rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.047em;
+  text-wrap: balance;
+}
+
+.ctaHeading span {
+  display: block;
+}
+
+.ctaDescription {
+  margin-top: 0.35rem;
+  color: #b9c9d9;
+  font-size: clamp(1rem, 1.58vw, 1.5rem);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem clamp(1rem, 1.5vw, 1.75rem);
+  margin-top: clamp(1.35rem, 2vw, 2rem);
+}
+
+.primaryButton,
+.secondaryButton {
+  display: flex;
+  min-height: clamp(3.125rem, 3.55vw, 3.875rem);
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding-inline: clamp(1.4rem, 2.7vw, 3.25rem);
+  border: 1px solid transparent;
+  border-radius: 0.85rem;
+  font-size: clamp(0.94rem, 1.28vw, 1.25rem);
+  font-weight: 800;
+}
+
+.primaryButton {
+  background: #00accd;
+  color: #10263d;
+}
+
+.primaryButton:hover {
+  background: #48d1e4;
+}
+
+.secondaryButton {
+  min-width: clamp(9rem, 12.5vw, 13.75rem);
+  border-color: #b9c9d9;
+}
+
+.secondaryButton:hover {
+  border-color: #00accd;
+  color: #50d8ee;
+}
+
+.footerContent {
+  width: min(92%, 128rem);
+  margin-inline: auto;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr) minmax(0, 1.15fr) minmax(0, 0.78fr);
+  gap: clamp(1.5rem, 4vw, 5rem);
+  padding: clamp(2.5rem, 3vw, 4rem) clamp(0rem, 1.85vw, 2.5rem);
+}
+
+.columns h2 {
+  margin-bottom: clamp(1rem, 1.35vw, 1.8rem);
+  color: #b9c9d9;
+  font-size: clamp(0.81rem, 1vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.logoLink {
+  display: inline-block;
+}
+
+.logoLink img {
+  width: clamp(7.375rem, 9vw, 10rem);
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+
+.companyDescription {
+  max-width: 25ch;
+  margin-block: 0.65rem clamp(1rem, 1.5vw, 2rem);
+  color: #b9c9d9;
+  font-size: clamp(1rem, 1.25vw, 1.65rem);
+  line-height: 1.45;
+}
+
+.socials,
+.legal ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(1rem, 1.6vw, 2rem);
+}
+
+.socials svg {
+  display: block;
+  width: clamp(1.5rem, 1.8vw, 2.45rem);
+  height: auto;
+}
+
+.linkList {
+  display: grid;
+  gap: clamp(0.65rem, 0.85vw, 1.15rem);
+  font-size: clamp(0.95rem, 1.15vw, 1.55rem);
+}
+
+.footerLink {
+  display: inline-block;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.footerLink:is(:hover, :focus-visible) {
+  color: #00accd;
+}
+
+.footerLink span {
+  position: relative;
+}
+
+.footerLink span::after {
+  position: absolute;
+  inset: auto 0 -0.16em;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: #00accd;
+  content: "";
+}
+
+.footerLink:is(:hover, :focus-visible) span::after {
+  transform: scaleX(1);
+}
+
+.footerLink:focus-visible,
+.logoLink:focus-visible,
+.primaryButton:focus-visible,
+.secondaryButton:focus-visible {
+  outline: 2px solid #00accd;
+  outline-offset: 4px;
+}
+
+.contactDetails {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.contactEntry {
+  position: relative;
+  padding-inline-start: 2.5rem;
+}
+
+.contactEntry svg {
+  position: absolute;
+  inset: 0.1rem auto auto 0;
+  width: 1.45rem;
+  height: 1.45rem;
+  color: #00accd;
+}
+
+.contactEntry dt {
+  color: #fff;
+  font-size: clamp(0.94rem, 1.12vw, 1.15rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.contactEntry dd {
+  margin-top: 0.1rem;
+  color: #b9c9d9;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.footer .contactDetails {
+  gap: clamp(0.85rem, 1vw, 1.35rem);
+}
+
+.footer .contactEntry {
+  padding-inline-start: 0;
+}
+
+.footer .contactEntry svg {
+  display: none;
+}
+
+.footer .contactEntry dt {
+  font-size: clamp(0.95rem, 1.15vw, 1.55rem);
+  font-weight: 400;
+}
+
+.footer .contactEntry dd {
+  font-size: clamp(0.875rem, 1vw, 1.35rem);
+}
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem 1.5rem;
+  padding-block: clamp(1rem, 1.5vw, 2rem);
+  border-top: 1px solid rgb(185 201 217 / 50%);
+  color: #b9c9d9;
+  font-size: clamp(0.82rem, 1.1vw, 1.5rem);
+}
+
+.brandMask {
+  overflow: clip;
+  mask-image: linear-gradient(to bottom, #000 12%, #000 30%, transparent 100%);
+  color: #6985a0;
+  font-size: 9.65vw;
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.brandMask span {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .primaryButton,
+  .secondaryButton {
+    transition: background-color 180ms, border-color 180ms, color 180ms;
+  }
+
+  .footerLink {
+    transition: color 200ms ease-out;
+  }
+
+  .footerLink span::after {
+    transition: transform 220ms ease-out;
+  }
+}
+
+@media (width < 64rem) {
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.75rem;
+  }
+}
+
+@media (width < 34rem) {
+  .cta {
+    min-height: 20rem;
+    padding-block: 2.25rem;
+  }
+
+  .watermark {
+    inset-block-start: 1.25rem;
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

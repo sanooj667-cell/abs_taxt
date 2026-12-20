@@ -9,12 +9,12 @@
 :root {
   --navy: #10263d;
   --cyan: #00accd;
-  --header-height: 5.25rem;
+  --header-height: 4.5rem;
 }
 
 @media (width >= 64rem) {
   :root {
-    --header-height: 6rem;
+    --header-height: 5rem;
   }
 }
 

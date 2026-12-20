@@ -82,11 +82,11 @@ export default function Navbar() {
           ) : (
             <Image
               alt=""
-              className="site-brand-logo h-auto w-[5.5rem] sm:w-[6.5rem]"
+              className="site-brand-logo h-auto w-[4.75rem] lg:w-[5.25rem]"
               height={95}
               loading="eager"
               onError={() => setHasLogoError(true)}
-              sizes="(min-width: 640px) 104px, 88px"
+              sizes="(min-width: 1024px) 84px, 76px"
               src="/images/logo.png"
               width={104}
             />

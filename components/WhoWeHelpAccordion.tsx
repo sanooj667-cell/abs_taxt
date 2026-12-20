@@ -12,11 +12,17 @@ const audienceIcons = {
   startup: ChartNoAxesCombined,
 };
 
+const shortDescriptions: Record<(typeof audiences)[number]["id"], string> = {
+  "business-owners": "Solutions for growing businesses.",
+  "individuals-and-families": "Plan, protect and build your future.",
+  "startups-and-smes": "Financial planning and growth support.",
+};
+
 export default function WhoWeHelpAccordion() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <ul className="mt-8 flex flex-col gap-3 md:mt-10 lg:h-[19.5rem] lg:flex-row lg:items-stretch lg:gap-4 xl:h-[20.5rem]">
+    <ul className="mt-8 flex flex-col gap-3 [container-type:inline-size] md:mt-10 lg:h-[19.5rem] lg:flex-row lg:items-stretch lg:gap-4 xl:h-[20.5rem]">
       {audiences.map(({ id, icon, title, description, image }, index) => {
         const Icon = audienceIcons[icon];
         const isActive = index === activeIndex;
@@ -52,7 +58,16 @@ export default function WhoWeHelpAccordion() {
                 }`}
               />
 
-              <div className="flex min-w-0 flex-1 flex-col justify-between">
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute top-1/2 right-[5%] -translate-y-1/2 select-none text-[clamp(5rem,13cqw,11rem)] leading-none font-extrabold tracking-[-0.09em] text-[#10263D]/[0.07] motion-safe:transition-opacity motion-safe:duration-500 ${
+                  isActive ? "opacity-0" : "opacity-100"
+                }`}
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
+
+              <div className="relative flex min-w-0 flex-1 flex-col justify-between">
                 <div>
                   <button
                     type="button"
@@ -82,31 +97,42 @@ export default function WhoWeHelpAccordion() {
                   </button>
                 </div>
 
-                <div
-                  id={panelId}
-                  aria-labelledby={titleId}
-                  className={`grid motion-safe:transition-[grid-template-rows,opacity,margin] motion-safe:duration-[700ms] motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] lg:my-auto lg:block lg:flex-none lg:overflow-hidden ${
-                    isActive
-                      ? "mt-3 grid-rows-[1fr] opacity-100 lg:mt-0 lg:translate-y-0"
-                      : "mt-0 grid-rows-[0fr] opacity-0 pointer-events-none lg:pointer-events-none lg:translate-y-2"
-                  }`}
-                >
-                  <div className="overflow-hidden lg:overflow-visible">
-                    <div className="grid gap-3.5 sm:grid-cols-[1fr_11.5rem] sm:items-center sm:gap-5 lg:block">
-                      <p className="text-sm leading-relaxed font-medium text-[#475569] lg:w-[14.5rem] xl:w-[16.5rem]">
-                        {description}
-                      </p>
+                <div className="mt-3 grid lg:my-auto">
+                  <p
+                    aria-hidden={isActive}
+                    className={`pointer-events-none col-start-1 row-start-1 self-start text-sm leading-relaxed font-medium text-[#475569] motion-safe:transition-opacity motion-safe:duration-500 lg:w-[calc((100cqw-2rem)/4.6-2.625rem)] xl:w-[calc((100cqw-2rem)/4.6-3.125rem)] ${
+                      isActive ? "opacity-0" : "opacity-100"
+                    }`}
+                  >
+                    {shortDescriptions[id]}
+                  </p>
+                  <div
+                    id={panelId}
+                    aria-labelledby={titleId}
+                    aria-hidden={!isActive}
+                    className={`grid motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-[700ms] motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] col-start-1 row-start-1 min-w-0 lg:block lg:overflow-hidden ${
+                      isActive
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "pointer-events-none grid-rows-[0fr] opacity-0"
+                    }`}
+                  >
+                    <div className="overflow-hidden lg:overflow-visible">
+                      <div className="grid gap-3.5 sm:grid-cols-[1fr_11.5rem] sm:items-center sm:gap-5 lg:block">
+                        <p className="text-sm leading-relaxed font-medium text-[#475569] lg:w-[14.5rem] xl:w-[16.5rem]">
+                          {description}
+                        </p>
 
-                      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-[#D6E5F5] sm:aspect-[4/3] lg:hidden">
-                        <Image
-                          src={image.src}
-                          alt={image.alt}
-                          fill
-                          sizes="(min-width: 640px) 224px, calc(100vw - 5.5rem)"
-                          className={`object-cover motion-safe:transition-transform motion-safe:duration-[700ms] motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                            isActive ? "scale-100" : "scale-105"
-                          }`}
-                        />
+                        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-[#D6E5F5] sm:aspect-[4/3] lg:hidden">
+                          <Image
+                            src={image.src}
+                            alt={image.alt}
+                            fill
+                            sizes="(min-width: 640px) 224px, calc(100vw - 5.5rem)"
+                            className={`object-cover motion-safe:transition-transform motion-safe:duration-[700ms] motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                              isActive ? "scale-100" : "scale-105"
+                            }`}
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>

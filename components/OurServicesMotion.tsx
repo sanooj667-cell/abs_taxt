@@ -16,14 +16,13 @@ export default function OurServicesMotion({ children }: { children: ReactNode })
       if (!wrapper) return;
 
       const watermark = wrapper.querySelector("[data-bg-text]");
-      const line = wrapper.querySelector("[data-services-line]");
       const title = wrapper.querySelector("[data-services-title]");
       const description = wrapper.querySelector("[data-services-description]");
       const relay = wrapper.querySelector("[data-relay-root]");
       const logo = relay?.querySelector("[data-relay-logo]");
       const services = relay ? Array.from(relay.querySelectorAll("[data-relay-service]")) : [];
       const wires = relay ? Array.from(relay.querySelectorAll("[data-relay-wire]")) : [];
-      const panel = relay?.querySelector("[data-relay-panel]");
+      const cta = wrapper.querySelector("[data-services-cta]");
       const media = gsap.matchMedia(wrapper);
 
       media.add("(prefers-reduced-motion: no-preference)", () => {
@@ -49,10 +48,9 @@ export default function OurServicesMotion({ children }: { children: ReactNode })
           scrollTrigger: { trigger: wrapper, start: "clamp(top 88%)", once: true },
         });
 
-        if (line) headingEntrance.from(line, { scaleX: 0, duration: 0.45 });
-        if (title) headingEntrance.from(title, { yPercent: 105, duration: 0.8 }, 0.08);
+        if (title) headingEntrance.from(title, { yPercent: 105, duration: 0.75 });
         if (description) {
-          headingEntrance.from(description, { y: 14, opacity: 0, duration: 0.6 }, 0.28);
+          headingEntrance.from(description, { y: 14, opacity: 0, duration: 0.55 }, 0.16);
         }
 
         if (!relay) return;
@@ -68,9 +66,10 @@ export default function OurServicesMotion({ children }: { children: ReactNode })
 
         wires.forEach((wire, index) => {
           const start = 0.16 + index * 0.04;
-          const length = wire instanceof SVGPathElement && wire.getAttribute("d")
-            ? Number(wire.getAttribute("pathLength")) || wire.getTotalLength()
-            : 0;
+          const length =
+            wire instanceof SVGPathElement && wire.getAttribute("d")
+              ? Number(wire.getAttribute("pathLength")) || wire.getTotalLength()
+              : 0;
 
           if (length > 0) {
             relayEntrance.fromTo(
@@ -79,7 +78,7 @@ export default function OurServicesMotion({ children }: { children: ReactNode })
               {
                 strokeDasharray: `${length} ${length}`,
                 strokeDashoffset: 0,
-                duration: 0.75,
+                duration: 0.8,
                 clearProps: "strokeDasharray,strokeDashoffset",
               },
               start,
@@ -90,11 +89,11 @@ export default function OurServicesMotion({ children }: { children: ReactNode })
         });
 
         if (services.length) {
-          relayEntrance.from(services, { y: 12, opacity: 0, duration: 0.55, stagger: 0.08 }, 0.26);
+          relayEntrance.from(services, { y: 12, opacity: 0, duration: 0.55, stagger: 0.07 }, 0.24);
         }
 
-        if (panel) {
-          relayEntrance.from(panel, { y: 14, opacity: 0, duration: 0.65 }, 0.36);
+        if (cta) {
+          relayEntrance.from(cta, { y: 14, opacity: 0, duration: 0.55 }, "-=0.25");
         }
 
         function revealOnInteraction() {
@@ -104,10 +103,12 @@ export default function OurServicesMotion({ children }: { children: ReactNode })
 
         relay.addEventListener("focusin", revealOnInteraction);
         relay.addEventListener("pointerdown", revealOnInteraction);
+        cta?.addEventListener("focusin", revealOnInteraction);
 
         return () => {
           relay.removeEventListener("focusin", revealOnInteraction);
           relay.removeEventListener("pointerdown", revealOnInteraction);
+          cta?.removeEventListener("focusin", revealOnInteraction);
         };
       });
 
@@ -116,5 +117,9 @@ export default function OurServicesMotion({ children }: { children: ReactNode })
     { scope },
   );
 
-  return <div ref={scope}>{children}</div>;
+  return (
+    <div ref={scope} className="relative">
+      {children}
+    </div>
+  );
 }
