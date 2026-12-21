@@ -1,0 +1,83 @@
+.about-page .about-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--navy);
+}
+
+.about-page .about-eyebrow [data-about-line],
+.about-page .about-eyebrow [data-about-hero-line] {
+  display: block;
+  width: 1.75rem;
+  height: 2px;
+  flex: none;
+  background: var(--cyan);
+  transform-origin: left center;
+}
+
+.about-page .inner-section-heading [data-about-mask] {
+  display: block;
+}
+
+.about-page .about-eyebrow + .inner-section-heading {
+  margin-top: 0.625rem;
+}
+
+@media (width >= 48rem) {
+  .about-page .about-eyebrow + .inner-section-heading {
+    margin-top: 1rem;
+  }
+}
+
+.about-page .inner-section.about-why {
+  padding-bottom: var(--inner-section-space);
+}
+
+.about-page .about-why-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.about-page .about-why-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem clamp(1.25rem, 3vw, 2.5rem);
+  list-style: none;
+}
+
+.about-page .about-why-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.about-page .about-why-list svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  color: var(--cyan);
+}
+
+@media (width >= 40rem) {
+  .about-page .about-why-list li {
+    font-size: 1rem;
+  }
+}
+
+@media (width < 40rem) {
+  .about-page .about-why-layout {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .about-page .about-why-list {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

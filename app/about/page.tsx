@@ -1,15 +1,37 @@
 import type { Metadata } from "next";
-import CompanyIntro from "@/components/CompanyIntro";
+import AboutHero from "@/components/AboutHero";
+import AboutMissionVision from "@/components/AboutMissionVision";
+import AboutMotion from "@/components/AboutMotion";
+import AboutStory from "@/components/AboutStory";
+import AboutTeam from "@/components/AboutTeam";
+import AboutValues from "@/components/AboutValues";
+import AboutWhyAbs from "@/components/AboutWhyAbs";
+import ContactCTA from "@/components/ContactCTA";
+import Navbar from "@/components/Navbar";
+import "../inner-page.css";
+import "./about.css";
 
 export const metadata: Metadata = {
   title: "About Us | ABS TAX INNOVATIONS",
-  description: "Get to know ABS Tax Innovations and our approach to accounting, tax, and business advisory.",
+  description:
+    "Built on trust and driven by expertise. Learn about ABS Tax Innovations' mission, core values, and approach to accounting, taxation, and business advisory.",
 };
 
 export default function AboutPage() {
   return (
-    <main className="min-h-svh bg-[#F7FAFF]">
-      <CompanyIntro standalone />
-    </main>
+    <>
+      <Navbar />
+      <main className="inner-page about-page">
+        <AboutMotion>
+          <AboutHero />
+          <AboutStory />
+          <AboutMissionVision />
+          <AboutValues />
+          <AboutTeam />
+          <AboutWhyAbs />
+        </AboutMotion>
+        <ContactCTA />
+      </main>
+    </>
   );
 }

@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import AgentRelay from "@/components/AgentRelay";
 import ServiceRelayIcon from "@/components/ServiceRelayIcon";
@@ -120,6 +122,14 @@ export default function ServiceRelay({ items }: { items: readonly ServiceItem[] 
           />
         }
       />
+      <Link
+        href={`/services#${selected.slug}`}
+        aria-label={`View selected service: ${selected.title}`}
+        className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-sm text-sm font-bold text-[#006C81] hover:text-brand-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan motion-safe:transition-colors sm:text-base"
+      >
+        View selected service
+        <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={2} />
+      </Link>
     </div>
   );
 }

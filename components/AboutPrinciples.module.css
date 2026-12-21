@@ -1,0 +1,127 @@
+.missionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.missionItem {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+}
+
+.missionNumber,
+.valuesWatermark {
+  position: absolute;
+  z-index: -1;
+}
+
+.missionNumber {
+  top: 0;
+  right: 0;
+  font-size: clamp(100px, 9vw, 160px);
+}
+
+.missionContent {
+  width: 100%;
+  max-width: 30rem;
+}
+
+.missionIcon {
+  display: block;
+  width: clamp(3.25rem, 4.2vw, 4.5rem);
+  height: auto;
+  margin-bottom: 0.75rem;
+}
+
+.missionTitle {
+  color: #10263d;
+  font-size: var(--inner-subheading-size);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.missionDescription {
+  margin-top: 0.6rem;
+}
+
+.valuesContainer {
+  position: relative;
+  isolation: isolate;
+}
+
+.valuesWatermark {
+  top: -0.18em;
+  right: 0;
+  font-size: var(--inner-section-watermark-size);
+}
+
+.headingAccent {
+  color: #00accd;
+}
+
+.valuesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  margin-top: 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.valueItem {
+  min-width: 0;
+}
+
+.valueIcon {
+  display: block;
+  width: clamp(2.75rem, 3.6vw, 4rem);
+  height: auto;
+  margin-bottom: 0.7rem;
+}
+
+.valueTitle {
+  color: #10263d;
+  font-size: var(--inner-card-heading-size);
+  font-weight: 800;
+  line-height: 1.375;
+  letter-spacing: -0.03em;
+}
+
+.valueDescription {
+  margin-top: 0.5rem;
+}
+
+@media (width >= 40rem) {
+  .valuesGrid {
+    margin-top: 2.5rem;
+  }
+}
+
+@media (width >= 64rem) {
+  .valuesGrid {
+    margin-top: 2.75rem;
+  }
+}
+
+@media (width < 64rem) {
+  .valuesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2.5rem;
+  }
+}
+
+@media (width < 42rem) {
+  .missionGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (width < 30rem) {
+  .valuesGrid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.85rem;
+  }
+}

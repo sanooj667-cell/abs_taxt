@@ -1,0 +1,149 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
+}
+
+.watermark {
+  position: absolute;
+  inset: clamp(0.5rem, 2vw, 2rem) 0 auto;
+  z-index: -1;
+  font-size: clamp(3.3rem, 15vw, 14rem);
+}
+
+.watermark span { display: block; }
+.heading { margin-top: 0.9rem; text-wrap: balance; }
+
+.collection { padding-bottom: var(--inner-section-space); }
+
+.filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+}
+
+.filters button,
+.load {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+.filters button:hover { background: #e8f0f8; }
+.filters button[aria-pressed="true"] { background: #10263d; color: white; }
+
+.previewNote {
+  margin: 1rem 0;
+  color: #526478;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  gap: clamp(0.9rem, 1.65vw, 1.5rem);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.card { min-width: 0; background: #eaf1f8; }
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+}
+
+.panel:focus-visible,
+.filters button:focus-visible,
+.load:focus-visible,
+.back:focus-visible {
+  outline: 2px solid #00768a;
+  outline-offset: 4px;
+}
+
+.image {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #dce7f0;
+}
+
+.image img { object-fit: cover; }
+
+.cardCopy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(1.25rem, 2.7vw, 2.4rem);
+}
+
+.category { color: #00697d; }
+
+.card h2 {
+  margin: 0.45rem 0 0.6rem;
+  font-size: clamp(1.35rem, 2.65vw, 2.45rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.summary { color: #43586e; font-size: 0.9rem; line-height: 1.55; }
+.cardBottom { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: auto; padding-top: 1.15rem; }
+.meta { display: flex; flex-wrap: wrap; gap: 0.22rem 0.5rem; font-size: 0.78rem; font-weight: 700; }
+.arrow { flex-shrink: 0; }
+
+.featured { background: #dceaf5; }
+.featured h2 { font-size: clamp(1.6rem, 3.2vw, 3rem); }
+.cyan { background: #00accd; }
+.cyan :is(.category, .summary) { color: #10263d; }
+.navy { background: #10263d; color: #fff; }
+.navy .category { color: #66def2; }
+.navy .summary { color: #ddeaf5; }
+.paper { background: #e3edf7; }
+
+.loadRow { display: flex; justify-content: center; margin-top: 2.25rem; }
+.load { display: inline-flex; align-items: center; gap: 0.65rem; background: #10263d; color: white; }
+.load:hover { background: #243f59; }
+
+.detail { padding-block: var(--inner-section-space); }
+.back { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 800; }
+.detailHeader { max-width: 55rem; margin: 2rem auto; text-align: center; }
+.detailHeader h1 { margin-block: 0.6rem 1rem; font-size: clamp(2.25rem, 6vw, 5rem); }
+.detailHeader .meta { justify-content: center; margin-top: 1rem; }
+.detailImage { max-width: 53.75rem; margin-inline: auto; }
+.prose { max-width: 43rem; margin: 2rem auto 0; }
+.prose section + section { margin-top: 1.6rem; }
+.prose h2 { margin-bottom: 0.4rem; font-size: var(--inner-subheading-size); font-weight: 800; }
+.reference { margin-top: 1.5rem; color: #00697d; font-weight: 750; text-decoration: underline; text-underline-offset: 0.2em; }
+
+@media (width >= 40rem) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (width >= 64rem) {
+  .bento { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .bento .card { grid-column: span 5; }
+  .bento :is(.featured, .split) { grid-column: span 6; }
+  .bento :is(.photo, .cyan) { grid-column: span 4; }
+  .bento .featured .image { aspect-ratio: 2.55 / 1; }
+  .bento .photo .image { flex: 1; min-height: 12rem; }
+  .bento .split .panel { display: grid; grid-template-columns: 1fr 1fr; }
+  .bento .split .image { aspect-ratio: auto; }
+  .bento :is(.navy, .paper) { min-height: 12rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .image img,
+  .arrow { transition: transform 350ms ease; }
+  .panel:is(:hover, :focus-visible) .image img { transform: scale(1.04); }
+  .panel:is(:hover, :focus-visible) .arrow { transform: translate(3px, -3px); }
+}

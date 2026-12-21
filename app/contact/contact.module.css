@@ -1,0 +1,187 @@
+.contact {
+  --contact-space: 3.5rem;
+  --contact-panel: #eaf2fa;
+  --icon-tint: rgb(0 172 205 / 14%);
+  scroll-margin-top: var(--header-height);
+}
+
+.contact svg { flex-shrink: 0; }
+.contact :is(a, button, input, select, textarea):focus-visible { outline: 2px solid #00788f; outline-offset: 3px; }
+
+.contact .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
+  padding-bottom: 0;
+}
+
+.watermark {
+  position: absolute;
+  inset: clamp(1rem, 3vw, 2rem) 0 auto;
+  z-index: -1;
+  font-size: clamp(3.6rem, 16.8vw, 16rem);
+}
+.watermark span { display: block; }
+.heroHeading { margin-top: 0.8rem; }
+.mask { display: block; overflow: hidden; padding-bottom: 0.055em; }
+.mask span { display: block; }
+.preview { margin-top: 1.4rem; font-size: 0.81rem; color: #4a5d72; }
+
+.options,
+.steps,
+.faq {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: clamp(2rem, 3.2vw, 3rem);
+}
+
+.options { gap: clamp(1.25rem, 1.7vw, 1.5rem); }
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(1.1rem, 2vw, 1.7rem);
+  background: var(--contact-panel);
+  border-radius: 0.4rem;
+  text-align: left;
+}
+
+.option:first-child { color: white; background: #10263d; }
+.option strong, .option small { display: block; }
+.option strong { font-size: var(--inner-card-heading-size); font-weight: 800; }
+.option small { margin-top: 0.2rem; font-size: 0.84rem; }
+.option > svg:last-child { margin-left: auto; }
+
+.section { margin-top: var(--contact-space); }
+.enquiry { display: grid; align-items: start; gap: 2rem; }
+.enquiry > * { min-width: 0; }
+.enquiry h2 { text-wrap: initial; }
+.enquiry h2 + p { margin-top: 1rem; max-width: 32ch; }
+.eyebrow { color: #00788f; margin-bottom: 0.65rem; }
+
+.details { display: grid; gap: 1.55rem; margin-top: 2rem; }
+.detail { display: flex; align-items: flex-start; gap: 1rem; }
+.detail dt { font-size: 0.92rem; font-weight: 800; }
+.detail dd { color: #475569; font-size: var(--inner-copy-size); overflow-wrap: anywhere; }
+.detail a:hover { color: #00788f; text-decoration: underline; }
+
+.formAnchor { scroll-margin-top: calc(var(--header-height) + 1.5rem); }
+.form { background: #fff; border-radius: 0.65rem; padding: clamp(1.25rem, 3.2vw, 2.5rem); }
+.form h2 { font-size: clamp(1.65rem, 3.3vw, 2.5rem); }
+.fields { display: grid; gap: 1.3rem; min-width: 0; margin-block: 1.8rem 1.5rem; }
+.fields label { display: grid; gap: 0.45rem; min-width: 0; font-size: 0.86rem; font-weight: 800; }
+
+.fields :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.6rem 0.75rem;
+  color: #10263d;
+  background: #f7faff;
+  border: 1px solid #dce5ee;
+  border-radius: 0.35rem;
+  font-size: 1rem;
+  font-weight: 500;
+}
+.fields select { appearance: auto; }
+.fields textarea { resize: vertical; }
+.message { grid-column: 1 / -1; }
+.formNote, .formStatus { font-size: 0.86rem; color: #475569; }
+.formNote { margin-bottom: 0.85rem; }
+.formStatus:not(:empty) { margin-top: 0.8rem; }
+.error { color: #984033; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 3rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 0.35rem;
+  background: #10263d;
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.button:disabled { opacity: 0.58; cursor: default; }
+.button:not(:disabled):hover { background: #23435e; }
+.cyanButton, .cyanButton:not(:disabled):hover { background: #00accd; color: #10263d; }
+.lightButton, .lightButton:not(:disabled):hover { background: #e5eff8; color: #10263d; }
+
+.step { position: relative; isolation: isolate; padding-block: 1.5rem 0.5rem; }
+.stepNumber {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: clamp(0.25rem, 4vw, 4rem);
+  font-size: clamp(4.5rem, 8vw, 7rem);
+  font-weight: 800;
+  letter-spacing: -0.075em;
+  line-height: 1;
+  color: #e4edf7;
+}
+.step h3, .faq h3 {
+  margin: 0.75rem 0 0.4rem;
+  font-weight: 800;
+  font-size: var(--inner-card-heading-size);
+  line-height: 1.3;
+}
+.step p { max-width: 31ch; }
+
+.office {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding: clamp(1.25rem, 3vw, 2.75rem);
+  background: #10263d;
+  color: white;
+  border-radius: 0.55rem;
+}
+.office iframe { display: block; width: 100%; min-height: 15rem; aspect-ratio: 1.65; border: 0; border-radius: 0.3rem; background: #dce8f3; }
+.officeCopy { align-self: center; }
+.officeCopy > p { color: #65ddf2; margin-bottom: 0.8rem; }
+.officeCopy address { margin: 1rem 0 1.5rem; font-style: normal; color: #deebf6; overflow-wrap: anywhere; }
+
+.faq article { background: var(--contact-panel); border-radius: 0.4rem; padding: clamp(1.5rem, 2.4vw, 2rem); }
+.faq :global(.inner-copy) { font-size: 0.94rem; }
+
+.final { text-align: center; padding-bottom: var(--contact-space); }
+.final h2 { font-size: clamp(3rem, 7vw, 6rem); }
+.finalActions { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.65rem; }
+
+@media (width >= 40rem) {
+  .contact { --contact-space: 4.5rem; }
+  .options, .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .faq { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .form { padding: clamp(2rem, 3.5vw, 2.5rem); }
+  .office { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
+}
+
+@media (40rem <= width < 54rem) {
+  .option { flex-wrap: wrap; gap: 0.5rem; align-content: start; }
+  .option > span { order: 1; flex-basis: 100%; }
+}
+
+@media (width >= 48rem) {
+  .enquiry { grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); gap: clamp(2rem, 5vw, 5rem); }
+}
+
+@media (width >= 54rem) { 
+  .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (width >= 64rem) {
+  .contact { --contact-space: clamp(6.25rem, 7vw, 7.5rem); }
+  .faq { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.contact) { scroll-behavior: smooth; }
+  .option > svg:last-child, .button > svg { transition: transform 220ms ease; }
+  .option:is(:hover, :focus-visible) > svg:last-child,
+  .button:not(:disabled):is(:hover, :focus-visible) > svg { transform: translate(2px, -2px); }
+}

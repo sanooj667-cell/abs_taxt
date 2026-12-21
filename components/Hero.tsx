@@ -35,7 +35,7 @@ export default function Hero() {
             Get in Touch
             <ArrowRight size={18} aria-hidden="true" />
           </a>
-          <a className="button button--secondary" href="#services" data-hero-cta>
+          <a className="button button--secondary" href="#our-services" data-hero-cta>
             Our Services
             <ArrowRight size={18} aria-hidden="true" />
           </a>

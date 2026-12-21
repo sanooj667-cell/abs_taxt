@@ -1,0 +1,96 @@
+.inner-page {
+  /* Match the editorial sections on the homepage (Who We Help, Insights and others). */
+  --inner-container-max: 78rem;
+  --inner-gutter: 1.25rem;
+  --inner-section-space: 3.5rem;
+  --inner-heading-size: clamp(1.875rem, 4vw, 3.125rem);
+  --inner-subheading-size: clamp(1.25rem, 1.85vw, 1.65rem);
+  --inner-card-heading-size: clamp(1.125rem, 1.25vw, 1.25rem);
+  --inner-copy-size: 0.875rem;
+  --inner-copy-leading: 1.625;
+  --inner-section-watermark-size: clamp(3.5rem, 13.4cqw, 12.5rem);
+  min-width: 0;
+  padding-top: var(--header-height);
+  background: #f7faff;
+  color: var(--navy);
+}
+
+@media (width >= 40rem) {
+  .inner-page {
+    --inner-gutter: 2rem;
+    --inner-section-space: 4rem;
+    --inner-copy-size: 1rem;
+  }
+}
+
+@media (width >= 64rem) {
+  .inner-page {
+    --inner-gutter: clamp(2rem, 4vw, 4rem);
+    --inner-section-space: 5rem;
+  }
+}
+
+.inner-page .inner-container {
+  width: min(var(--inner-container-max), calc(100% - 2 * var(--inner-gutter)));
+  min-width: 0;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.inner-page .inner-section {
+  padding-block: calc(var(--inner-section-space) / 2);
+  scroll-margin-top: var(--header-height);
+}
+
+.inner-page .inner-hero {
+  padding-block: calc(var(--inner-section-space) * 0.75);
+}
+
+.inner-page .hero__title,
+.inner-page .hero__description {
+  text-shadow: none;
+}
+
+.inner-page .hero__description {
+  color: #475569;
+}
+
+.inner-page .inner-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.333333;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (width >= 40rem) {
+  .inner-page .inner-eyebrow {
+    font-size: 0.875rem;
+    line-height: 1.428571;
+  }
+}
+
+.inner-page .inner-section-heading {
+  font-size: var(--inner-heading-size);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.inner-page .inner-copy {
+  color: #475569;
+  font-size: var(--inner-copy-size);
+  font-weight: 500;
+  line-height: var(--inner-copy-leading);
+}
+
+.inner-page .inner-watermark {
+  color: var(--inner-watermark-color, rgb(16 38 61 / 5.5%));
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}

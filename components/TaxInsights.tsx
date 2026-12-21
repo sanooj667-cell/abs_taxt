@@ -80,7 +80,7 @@ export default function TaxInsights({
                 </div>
                 <div className="mt-4 text-center md:absolute md:right-0 md:bottom-0 md:mt-0">
                   <Link
-                    href="/tax-insights"
+                    href="/insights"
                     data-insights-view-all
                     className={`group text-sm sm:text-base ${linkClass}`}
                   >
@@ -118,7 +118,7 @@ export default function TaxInsights({
                 </p>
                 <div className="mt-auto pt-4 sm:pt-5">
                   <Link
-                    href={`/tax-insights/${article.slug}`}
+                    href={`/insights/${article.slug}`}
                     prefetch={false}
                     aria-label={`Read the article: ${article.title}`}
                     className={`text-sm sm:text-[0.9375rem] lg:text-base ${linkClass}`}

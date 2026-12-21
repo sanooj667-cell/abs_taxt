@@ -10,7 +10,7 @@ const quickLinks = [
   { name: "Home", href: "/" },
   { name: "About Us", href: "/about" },
   { name: "Our Services", href: "/services" },
-  { name: "Tax Insights", href: "/tax-insights" },
+  { name: "Tax Insights", href: "/insights" },
   { name: "Contact Us", href: "/contact" },
 ];
 
@@ -75,7 +75,7 @@ export default async function Footer() {
             </nav>
             <nav data-footer-column aria-labelledby="footer-services">
               <h2 id="footer-services">Our Services</h2>
-              <FooterLinks items={services.map(({ title, slug }) => ({ name: title, href: `/#${slug}` }))} />
+              <FooterLinks items={services.map(({ title, slug }) => ({ name: title, href: `/services#${slug}` }))} />
             </nav>
             <div data-footer-column>
               <h2>Get in Touch</h2>
